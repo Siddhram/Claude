@@ -1,59 +1,83 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-background: var(--bg-main);
+  --color-foreground: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border-color);
+  --color-card: var(--bg-card);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "Geist Mono", Menlo, Monaco, Consolas, monospace;
+}
+
 @layer base {
   :root {
-    --bg-main: #faf8f5;
+    --bg-main: #fafafa;
     --bg-card: #ffffff;
-    --bg-sidebar: #f3f0e9;
-    --bg-chat-user: #f0ece1;
+    --bg-elevated: #ffffff;
+    --bg-sidebar: #f5f5f5;
+    --bg-chat-user: #0a0a0a;
     --bg-chat-ai: #ffffff;
-    --border-color: #e5e0d3;
-    --border-color-hover: #d1c9b8;
-    --text-primary: #2b2a27;
-    --text-secondary: #6e6c64;
-    --text-muted: #9e9a90;
-    --accent: #d97706;
-    --accent-hover: #b45309;
-    --accent-light: #fef3c7;
-    --claude-orange: #da7756;
-    --claude-bg-dark: #1b1b19;
+    --border-color: #e5e5e5;
+    --border-color-hover: #a3a3a3;
+    --text-primary: #0a0a0a;
+    --text-secondary: #525252;
+    --text-muted: #737373;
+    --accent: #000000;
+    --accent-hover: #262626;
+    --accent-fg: #ffffff;
   }
 
   .dark {
-    --bg-main: #181816;
-    --bg-card: #22221f;
-    --bg-sidebar: #1e1e1b;
-    --bg-chat-user: #2c2b27;
-    --bg-chat-ai: #22221f;
-    --border-color: #33322d;
-    --border-color-hover: #47453f;
-    --text-primary: #ecebe6;
-    --text-secondary: #a3a199;
-    --text-muted: #6e6c64;
-    --accent: #da7756;
-    --accent-hover: #e08b6e;
-    --accent-light: #3d2b24;
-    --claude-orange: #da7756;
-    --claude-bg-dark: #181816;
+    --bg-main: #000000;
+    --bg-card: #0a0a0a;
+    --bg-elevated: #111111;
+    --bg-sidebar: #050505;
+    --bg-chat-user: #141414;
+    --bg-chat-ai: #0a0a0a;
+    --border-color: #262626;
+    --border-color-hover: #404040;
+    --text-primary: #fafafa;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --accent: #ffffff;
+    --accent-hover: #e4e4e7;
+    --accent-fg: #000000;
   }
 }
 
 body {
   background-color: var(--bg-main);
   color: var(--text-primary);
-  font-family: var(--font-outfit), var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   transition: background-color 0.2s ease, color 0.2s ease;
-  font-size: 14px;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Unique Brand Typography */
-.font-brand {
-  font-family: var(--font-outfit), sans-serif;
-  letter-spacing: -0.015em;
+/* Vercel-style Shiny Black Surface */
+.vercel-surface {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 4px 20px -2px rgba(0, 0, 0, 0.5);
 }
 
-.font-serif-claude {
-  font-family: var(--font-outfit), "Georgia", serif;
+:root:not(.dark) .vercel-surface,
+.light-surface {
+  background: #ffffff;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+}
+
+/* Subtle Vercel Grid Background */
+.vercel-grid-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.vercel-grid-light {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 /* Custom Scrollbars */
@@ -76,47 +100,43 @@ body {
 }
 
 /* Animations */
-@keyframes pulse-subtle {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.6; transform: scale(0.96); }
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.98) translateY(6px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
-.animate-pulse-subtle {
-  animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+.animate-scale-in {
+  animation: scaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
 }
 
 .animate-float {
   animation: float 4s ease-in-out infinite;
 }
 
-@keyframes scaleIn {
-  0% { opacity: 0; transform: scale(0.95) translateY(10px); }
-  100% { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-.animate-scale-in {
-  animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 15px rgba(218, 119, 86, 0.2); }
-  50% { box-shadow: 0 0 25px rgba(218, 119, 86, 0.45); }
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 3s ease-in-out infinite;
-}
-
 /* Markdown styling in messages */
 .prose {
-  color: var(--text-primary);
+  color: inherit;
   max-width: none;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.65;
 }
 
@@ -125,24 +145,29 @@ body {
   margin-bottom: 0.5em;
 }
 
-.prose h1, .prose h2, .prose h3, .prose h4 {
-  color: var(--text-primary);
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  color: inherit;
   font-weight: 600;
-  margin-top: 1em;
+  letter-spacing: -0.02em;
+  margin-top: 1.1em;
   margin-bottom: 0.4em;
 }
 
 .prose code {
-  background-color: rgba(150, 150, 150, 0.15);
+  background-color: rgba(128, 128, 128, 0.16);
   padding: 0.15em 0.4em;
-  border-radius: 4px;
-  font-size: 0.875em;
-  font-family: monospace;
+  border-radius: 5px;
+  font-size: 0.85em;
+  font-family: var(--font-mono);
 }
 
 .prose pre {
-  background-color: #1a1a1a;
-  color: #f8f8f2;
+  background-color: #09090b;
+  color: #fafafa;
+  border: 1px solid #27272a;
   padding: 1em;
   border-radius: 8px;
   overflow-x: auto;
@@ -156,7 +181,8 @@ body {
   color: inherit;
 }
 
-.prose ul, .prose ol {
+.prose ul,
+.prose ol {
   padding-left: 1.4em;
   margin-top: 0.4em;
   margin-bottom: 0.4em;
@@ -168,12 +194,16 @@ body {
 }
 
 .prose blockquote {
-  border-left: 3px solid var(--accent);
-  padding-left: 0.8em;
+  border-left: 2px solid var(--border-color-hover);
+  padding-left: 0.9em;
   color: var(--text-secondary);
-  font-style: italic;
   margin-top: 0.5em;
   margin-bottom: 0.5em;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .prose table {
@@ -181,15 +211,17 @@ body {
   border-collapse: collapse;
   margin-top: 0.75em;
   margin-bottom: 0.75em;
+  font-size: 0.875rem;
 }
 
-.prose th, .prose td {
+.prose th,
+.prose td {
   border: 1px solid var(--border-color);
   padding: 0.5em 0.75em;
   text-align: left;
 }
 
 .prose th {
-  background-color: rgba(150, 150, 150, 0.1);
+  background-color: rgba(128, 128, 128, 0.08);
   font-weight: 600;
 }
