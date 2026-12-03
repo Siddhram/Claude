@@ -53,7 +53,7 @@ export default function NexentiaRAGApp() {
   const [theme, setTheme] = useState<"dark" | "light">("light");
 
   // Backend configuration state
-  const [backendUrl, setBackendUrl] = useState<string>("http://localhost:5000");
+  const [backendUrl, setBackendUrl] = useState<string>("https://ques-api-s0eg.onrender.com");
   const [cloudName, setCloudName] = useState<string>("drxliiejo");
   const [uploadPreset, setUploadPreset] = useState<string>("nexentia");
   const [backendHealth, setBackendHealth] = useState<"online" | "offline" | "checking">("checking");
@@ -132,7 +132,7 @@ export default function NexentiaRAGApp() {
   // Load chat history & settings from localStorage
   useEffect(() => {
     const savedBackend = localStorage.getItem("rag_backend_url");
-    if (savedBackend) setBackendUrl(savedBackend);
+    if (savedBackend && savedBackend !== "http://localhost:5000") setBackendUrl(savedBackend);
 
     const savedCloud = localStorage.getItem("rag_cloud_name");
     if (savedCloud) setCloudName(savedCloud);
@@ -1056,7 +1056,7 @@ export default function NexentiaRAGApp() {
                   type="text"
                   value={backendUrl}
                   onChange={(e) => setBackendUrl(e.target.value)}
-                  placeholder="http://localhost:5000"
+                  placeholder="https://ques-api-s0eg.onrender.com"
                   className={`w-full px-3 py-2 rounded-md border outline-none font-mono transition-colors ${
                     isDark
                       ? "bg-black border-neutral-800 focus:border-white text-white"
